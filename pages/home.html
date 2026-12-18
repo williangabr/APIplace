@@ -6,28 +6,243 @@
     <!--link-->
     <link rel="stylesheet" href="../css/pages/home.css">
     <link rel="shortcut icon" href="../assets/icons/favicon.ico" type="image/x-icon">
-    
+
     <title>APIplace</title>
 </head>
 <body>
-    <!--topbar-->
-    <header>
-        <div class="logo-apiplace">
-            <img src="../assets/images/apiplace.svg" alt="logo do API place">
-        </div>
-    </header>
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar__overlay" id="sidebarOverlay"></div>
 
-    <!--sidebar-->
-    <aside>
-        <nav>
-            <ul>
-                <li><a href="home.html">Home</a></li>
-            </ul>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegação principal">
+        <!-- Sidebar Header -->
+        <div class="sidebar__header">
+            <a href="../index.html" class="sidebar__logo" aria-label="APIplace - Início">
+                <img src="../assets/images/apiplace.svg" alt="" class="sidebar__logo-img" aria-hidden="true">
+                <span class="sidebar__logo-text">APIplace</span>
+            </a>
+            <button class="sidebar__toggle" id="sidebarToggle" aria-label="Fechar menu" aria-expanded="false">
+                <svg class="sidebar__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar__nav" aria-label="Menu de navegação">
+            <!-- Main Navigation Section -->
+            <div class="sidebar__section" aria-label="Navegação principal">
+                <span class="sidebar__section-title">Menu</span>
+
+                <a href="../index.html" class="sidebar__link sidebar__link--active" aria-current="page">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span class="sidebar__label">Dashboard</span>
+                </a>
+
+                <a href="xplore.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <span class="sidebar__label">Explorar APIs</span>
+                </a>
+
+                <a href="categories.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="12 2 12 22"/>
+                        <polyline points="2 10 22 10"/>
+                    </svg>
+                    <span class="sidebar__label">Categorias</span>
+                </a>
+
+                <a href="favorites.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span class="sidebar__label">Favoritos</span>
+                    <span class="sidebar__badge">3</span>
+                </a>
+            </div>
+
+            <div class="sidebar__divider" role="separator"></div>
+
+            <!-- Account Section -->
+            <div class="sidebar__section" aria-label="Conta">
+                <span class="sidebar__section-title">Conta</span>
+
+                <a href="#" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span class="sidebar__label">Meu Perfil</span>
+                </a>
+
+                <a href="#" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span class="sidebar__label">Minhas APIs</span>
+                </a>
+
+                <a href="#" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                    <span class="sidebar__label">Histórico</span>
+                </a>
+            </div>
+
+            <div class="sidebar__divider" role="separator"></div>
+
+            <!-- Settings Section -->
+            <div class="sidebar__section" aria-label="Configurações">
+                <span class="sidebar__section-title">Configurações</span>
+
+                <a href="#" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span class="sidebar__label">Configurações</span>
+                </a>
+
+                <a href="#" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span class="sidebar__label">Ajuda e Suporte</span>
+                </a>
+            </div>
         </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar__footer">
+            <div class="sidebar__user">
+                <div class="sidebar__avatar" aria-hidden="true">WG</div>
+                <div class="sidebar__user-info">
+                    <div class="sidebar__user-name">Willian Gabriel</div>
+                    <div class="sidebar__user-email">willian@email.com</div>
+                </div>
+            </div>
+        </div>
     </aside>
 
-    <main></main>
+    <!-- Main Content Wrapper -->
+    <main class="main-content" style="margin-left: 260px; min-height: 100vh;">
+        <!-- Topbar Header -->
+        <header class="topbar">
+            <div class="logo">
+                <img src="../assets/images/apiplace.svg" alt="logo do API place">
+            </div>
+            <button class="sidebar__toggle" id="mobileSidebarToggle" aria-label="Abrir menu" aria-expanded="false">
+                <svg class="sidebar__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </header>
 
-    <footer></footer>
+        <!-- Page Content -->
+        <section class="page-content" style="padding: 24px;">
+            <h1>Dashboard</h1>
+            <p>Bem-vindo ao APIplace - Sua plataforma de APIs</p>
+        </section>
+    </main>
+
+    <script>
+        // Sidebar functionality
+        (function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mobileSidebarToggle = document.getElementById('mobileSidebarToggle');
+            const mainContent = document.querySelector('.main-content');
+
+            // Toggle sidebar collapse (desktop)
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function() {
+                    const isCollapsed = sidebar.classList.toggle('collapsed');
+                    sidebarToggle.setAttribute('aria-expanded', !isCollapsed);
+                    sidebarToggle.setAttribute('aria-label', isCollapsed ? 'Expandir menu' : 'Fechar menu');
+
+                    // Update main content margin
+                    if (mainContent) {
+                        mainContent.style.marginLeft = isCollapsed ? '72px' : '260px';
+                    }
+
+                    // Update toggle icon
+                    const icon = sidebarToggle.querySelector('.sidebar__toggle-icon');
+                    if (isCollapsed) {
+                        icon.innerHTML = '<path d="M6 6l12 12M6 18L18 6"/>';
+                    } else {
+                        icon.innerHTML = '<path d="M18 6L6 18M6 6l12 12"/>';
+                    }
+                });
+            }
+
+            // Mobile sidebar toggle
+            function openMobileSidebar() {
+                sidebar.classList.add('sidebar--open');
+                overlay.classList.add('sidebar__overlay--visible');
+                mobileSidebarToggle.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileSidebar() {
+                sidebar.classList.remove('sidebar--open');
+                overlay.classList.remove('sidebar__overlay--visible');
+                mobileSidebarToggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            if (mobileSidebarToggle) {
+                mobileSidebarToggle.addEventListener('click', function() {
+                    if (sidebar.classList.contains('sidebar--open')) {
+                        closeMobileSidebar();
+                    } else {
+                        openMobileSidebar();
+                    }
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', closeMobileSidebar);
+            }
+
+            // Close mobile sidebar on link click
+            const navLinks = sidebar.querySelectorAll('.sidebar__link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 1024) {
+                        closeMobileSidebar();
+                    }
+                });
+            });
+
+            // Handle resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 1024) {
+                    closeMobileSidebar();
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && sidebar.classList.contains('sidebar--open')) {
+                    closeMobileSidebar();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

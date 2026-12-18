@@ -1,0 +1,81 @@
+/* ========================================
+   HEADER / TOPBAR
+   ======================================== */
+
+header,
+.topbar {
+    background: #1F1F23;
+    border-bottom: 1px solid #2A2A2E;
+}
+
+/* Original header structure */
+header .logo img {
+    height: 45px;
+    width: auto;
+    margin-left: 17px;
+    padding: 8px;
+}
+
+/* New topbar structure */
+.topbar {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar .logo {
+    display: flex;
+    align-items: center;
+}
+
+.topbar .logo img {
+    height: 45px;
+    width: auto;
+    margin-left: 0;
+    padding: 0;
+}
+
+/* Mobile toggle button in topbar */
+.topbar .sidebar__toggle {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #A0A0A8;
+    cursor: pointer;
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.topbar .sidebar__toggle:hover {
+    background: #2A2A2E;
+    color: #FFFFFF;
+}
+
+.topbar .sidebar__toggle-icon {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+/* Mobile: show toggle button */
+@media (max-width: 1024px) {
+    .topbar .sidebar__toggle {
+        display: flex;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .topbar .sidebar__toggle {
+        transition: none;
+    }
+}
